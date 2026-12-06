@@ -70,6 +70,7 @@
 | superevent sounds | `picture_name = "sound_file.wav"` | Allows triggering a specified `.wav` file when an event fires, pausing other music. | The sound is tied to a specific event picture. Add a line following the syntax example to the `music.txt` file in the `z_CreatineCore\watch` folder. The picture name is entered without an extension, while the sound file name must include `.wav`. Only `.wav` files are supported (standard PCM). A renamed mp3 will not work. |
 
 ## CONSOLE COMMANDS
+
 | Name | Syntax | Effect | Comment |
 |---|---|---|---|
 | `change_color` | `change_color TAG R G B` | Sets the country's color on the political map. | `TAG` defines country, `R G B` are for RGB coordinates (0-255 for every number) |
