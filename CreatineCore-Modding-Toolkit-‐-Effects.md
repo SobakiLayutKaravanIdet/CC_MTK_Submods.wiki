@@ -5,9 +5,11 @@
 | `IF;ELSE_IF;ELSE` | `IF = { limit = { condition_1 } effect_1 } ELSE_IF = { limit = { condition_2 } effect_2 } ELSE = { effect_3 }` | IF statements allow to execute commands only if certain conditions are met | It serves as an equivalent of `any_owned = { limit = { owner = ... } owner = { ... }`. Each subsequent block does not require all three to be present. For example: `IF = { limit = { tag = PRU } any_pop = { militancy = 1 } } ELSE_IF = { limit = { tag = FRA } any_pop = { militancy = 2 } } ELSE = { militancy = 3 }` means if country is Prussia any POP will receive 1 militancy, if it's not Prussia but France all POPs will receive 2 militancy and if it's not Prussia and not France any country that see this effect will gain 3 militancy to its POPs. You can use blocks in different ways like `IF = {} ELSE = {}` or `IF = {} ELSE_IF = {}` without `ELSE` |
 
 ## CONDITIONS
-| Name | Syntax | Effect | Scope | Comment |
+| Name | Syntax | Condition | Scope | Comment |
 |---|---|---|---|---|
+| `country_religion` | `country_religion = religion_name` | Checks whether a country has the specified state religion. | Country | Checks whether a country has a state religion from the list in `religion.txt` in the /common folder. |
 | `has_province_flag` | `has_province_flag = flag_name` | Checks for the presence of the specified province flag. | Province | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
+| `unit_enabled` | `unit_enabled = unit_name` | Checks whether a unit is available for production by a country. | Country | Depends on unlocking the unit for production through technologies, inventions, decisions, and events. Names are taken from the unit filenames in the /units folder. |
 
 ## EVENT\DECISION EFFECTS 
 
