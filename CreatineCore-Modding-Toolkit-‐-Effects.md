@@ -11,11 +11,17 @@
 | `assimilate` | `assimilate = { culture = culture_name religion = religion_name amount = % }` | Converts the specified percentage of POPs to the specified culture and (or) religion | POP | The vanilla `assimilate` effect works the same without the block. Can be used with just culture or just religion, as well as both together within the same block. Decimals are used to indicate the percentage. |
 | `move_pop` | `move_pop = { where = province_id amount = % }` | Moves part (or all) of the specified POP (or POPs) to the specified province. | POP | Decimals are used to indicate the percentage. Also fixes the behavior of the original move_pop (POPs are no longer absorbed by an existing POP in the province when religion and type match). |
 
+## EVENT\DECISION MODIFIERS
+
+| Name | Syntax | Effect | Scope | Comment |
+|---|---|---|---|---|
+| `pop_income_modifier` | `pop_income_modifier = %` | Increases POPs' after-tax income by a percentage nationwide. | Country | Every income a POP receives is increased by this many percent after the income tax is taken, so the POPs keep the extra money to spend. The extra money is created out of nothing. Decimals are used to indicate the percentage between 1% to 100%). The formula that calculates the base percentage is located in `defines_ccore.txt` in the /common folder. Also works for technology and invention effects. |
+
 ## TECH/INVETION EFFECTS
 
 | Name | Syntax | Effect | Comment |
 |---|---|---|---|
-| `factory_maintenance` | `factory_maintenance = %` | Increases the daily factory maintenance cost percentage nationwide. | Works the same as the vanilla factory_maintenance modifier, simply made available for use in technologies and inventions. |
+| `factory_maintenance` | `factory_maintenance = %` | Increases the daily factory maintenance cost percentage nationwide. | Works the same as the vanilla `factory_maintenance` modifier, simply made available for use in technologies and inventions. |
 
 ## OTHER
 
