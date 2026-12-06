@@ -15,13 +15,20 @@
 
 | Name | Syntax | Effect | Scope | Comment |
 |---|---|---|---|---|
-| `pop_income_modifier` | `pop_income_modifier = %` | Increases POPs' after-tax income by a percentage nationwide. | Country | Every income a POP receives is increased by this many percent after the income tax is taken, so the POPs keep the extra money to spend. The extra money is created out of nothing. Decimals are used to indicate the percentage between 1% to 100%). The formula that calculates the base percentage is located in `defines_ccore.txt` in the /common folder. Also works for technology and invention effects. |
+| `pop_income_modifier` | `pop_income_modifier = %` | Increases POPs' after-tax income by a percentage nationwide. | Country | Every income a POP receives is increased by this many percent after the income tax is taken, so the POPs keep the extra money to spend. The extra money is created out of nothing. Decimals are used to indicate the percentage between 1% to 100%). The formula that calculates the base percentage is located in `defines_ccore.txt` in the /common folder. Change the RGO_INPUT_TECH localization key for the effect description. Also works for technology and invention effects. |
 
 ## TECH/INVETION EFFECTS
 
 | Name | Syntax | Effect | Comment |
 |---|---|---|---|
 | `factory_maintenance` | `factory_maintenance = %` | Increases the daily factory maintenance cost percentage nationwide. | Works the same as the vanilla `factory_maintenance` modifier, simply made available for use in technologies and inventions. |
+| `pop_income_modifier` | `pop_income_modifier = %` | Increases POPs' after-tax income by a percentage nationwide. | Every income a POP receives is increased by this many percent after the income tax is taken, so the POPs keep the extra money to spend. The extra money is created out of nothing. Decimals are used to indicate the percentage between 1% to 100%). The formula that calculates the base percentage is located in `defines_ccore.txt` in the /common folder. Change the RGO_INPUT_TECH localization key for the effect description. Also works for events and decisions effects. |
+
+## POLITICAL (REFORM) EFFECTS
+
+| Name | Syntax | Effect | Comment |
+|---|---|---|---|
+| `pop_build_infrastructure` | `pop_build_infrastructure = yes\no` | Allows or prohibits capitalists from building structures other than factories. | Used inside a `rules = {}` block in `issues.txt` in the /common folder. Before this separation, the vanilla `pop_build_factory` setting determined whether capitalists could build both factories and railroads. There is now a separate setting for factories and a separate setting for infrastructure. Without the new rule in your issues, capitalists will not build railways/infrastructure, so add `pop_build_infrastructure` rule to your economic policies/reforms before enabling. |
 
 ## OTHER
 
