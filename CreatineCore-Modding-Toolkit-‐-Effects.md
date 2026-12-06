@@ -15,8 +15,10 @@
 
 | Name | Syntax | Effect | Scope | Comment |
 |---|---|---|---|---|
+| `activate_unit` | `activate_unit = unit_name` | Enables production of the unit for a country. | Country | Works as vanilla `activate_unit` tech effect. Also can be used as a console command. |
 | `assimilate` | `assimilate = { culture = culture_name religion = religion_name amount = % }` | Converts the specified percentage of POPs to the specified culture and (or) religion | POP | The vanilla `assimilate` effect works the same without the block. Can be used with just culture or just religion, as well as both together within the same block. Decimals are used to indicate the percentage. |
 | `clr_province_flag` | `clr_province_flag = flag_name` | Removes a previously set flag from a province. | Province | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
+| `deactivate_unit` | `deactivate_unit = unit_name` | Blocks further production of the unit for a country. | Country | Restores the functionality of an effect that existed in vanilla. Also can be used in technology\invention effect or as a console command. |
 | `move_pop` | `move_pop = { where = province_id amount = % }` | Moves part (or all) of the specified POP (or POPs) to the specified province. | POP | Decimals are used to indicate the percentage. Also fixes the behavior of the original move_pop (POPs are no longer absorbed by an existing POP in the province when religion and type match). |
 | `set_province_flag` | `set_province_flag = flag_name` | Sets a specific flag for a province. | Province | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
 
@@ -46,6 +48,7 @@
 | `accepted_pop_militancy_modifier` | `accepted_pop_militancy_modifier = n` | Increases\Decreases the monthly militancy gain of accepted culture(s) POPs nationwide. | There was no analog in vanilla. |
 | `colonial_pop_consciousness_modifier` | `colonial_pop_consciousness_modifier = n` | Increases\Decreases the monthly consciousness gain of all POPs in colonial provinces. | An effect opposite to `core_pop_consciousness_modifier`, where consciousness changed for all POPs in non-colonial provinces. |
 | `colonial_pop_militancy_modifier` | `colonial_pop_militancy_modifier = n` | Increases\Decreases the monthly militancy gain of all POPs in colonial provinces. | An effect opposite to `core_pop_militancy_modifier`, where militancy changed for all POPs in non-colonial provinces. |
+| `deactivate_unit` | `deactivate_unit = unit_name` | Blocks further production of the unit for a country. | Restores the functionality of an effect that existed in vanilla. Also can be used in event\decision effect or as a console command. |
 | `factory_maintenance` | `factory_maintenance = %` | Increases\Decreases the daily factory maintenance cost percentage nationwide. | Works the same as the vanilla `factory_maintenance` modifier, simply made available for use in technologies and inventions. |
 | `pop_income_modifier` | `pop_income_modifier = %` | Increases\Decreases POPs' after-tax income by a percentage nationwide. | Every income a POP receives is increased by this many percent after the income tax is taken, so the POPs keep the extra money to spend. The extra money is created out of nothing. Decimals are used to indicate the percentage between 1% to 100%). The formula that calculates the base percentage is located in `defines_ccore.txt` in the /common folder. Change the RGO_INPUT_TECH localization key for the effect description. Also works for events and decisions effects. |
 | `primary_pop_consciousness_modifier` | `primary_pop_consciousness_modifier = n` | Increases\Decreases the monthly consciousness gain of primary culture POPs nationwide. | There was no analog in vanilla. |
@@ -73,4 +76,6 @@
 
 | Name | Syntax | Effect | Comment |
 |---|---|---|---|
+| `activate_unit` | `activate_unit unit_name` | Enables production of the unit for a country. | Works as vanilla `activate_unit` tech effect. Also can be used in event\decision effects. |
 | `change_color` | `change_color TAG R G B` | Sets the country's color on the political map. | `TAG` defines country, `R G B` are for RGB coordinates (0-255 for every number) |
+| `deactivate_unit` | `deactivate_unit unit_name` | Blocks further production of the unit for a country. | Restores the functionality of an effect that existed in vanilla. Also can be used in event\decision\technology\invention effects. |
