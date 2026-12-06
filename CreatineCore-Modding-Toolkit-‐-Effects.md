@@ -16,9 +16,9 @@
 | Name | Syntax | Effect | Scope | Comment |
 |---|---|---|---|---|
 | `assimilate` | `assimilate = { culture = culture_name religion = religion_name amount = % }` | Converts the specified percentage of POPs to the specified culture and (or) religion | POP | The vanilla `assimilate` effect works the same without the block. Can be used with just culture or just religion, as well as both together within the same block. Decimals are used to indicate the percentage. |
-| `clr_province_flag` | `clr_province_flag = flag_name` | Removes a previously set flag from a province. | Provine | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
+| `clr_province_flag` | `clr_province_flag = flag_name` | Removes a previously set flag from a province. | Province | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
 | `move_pop` | `move_pop = { where = province_id amount = % }` | Moves part (or all) of the specified POP (or POPs) to the specified province. | POP | Decimals are used to indicate the percentage. Also fixes the behavior of the original move_pop (POPs are no longer absorbed by an existing POP in the province when religion and type match). |
-| `set_province_flag` | `set_province_flag = flag_name` | Sets a specific flag for a province. | Provine | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
+| `set_province_flag` | `set_province_flag = flag_name` | Sets a specific flag for a province. | Province | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
 
 ## EVENT\DECISION MODIFIERS
 
@@ -68,3 +68,8 @@
 | `non_colonial_only` | `non_colonial_only = yes` | Restricts unit recruitment exclusively to non-colonial states. | Place this line below the `unit_type` line in any land unit's file in /units. Compatible with other restrictions. |
 | `primary_culture_only` | `primary_culture_only = yes` | Restricts unit recruitment exclusively to primary culture POPs. | Place this line below the `unit_type` line in any land unit's file in /units. Compatible with other restrictions. |
 | superevent sounds | `picture_name = "sound_file.wav"` | Allows triggering a specified `.wav` file when an event fires, pausing other music. | The sound is tied to a specific event picture. Add a line following the syntax example to the `music.txt` file in the `z_CreatineCore\watch` folder. The picture name is entered without an extension, while the sound file name must include `.wav`. Only `.wav` files are supported (standard PCM). A renamed mp3 will not work. |
+
+## CONSOLE COMMANDS
+| Name | Syntax | Effect | Comment |
+|---|---|---|---|
+| `change_color` | `change_color TAG R G B` | Sets the country's color on the political map. | `TAG` defines country, `R G B` are for RGB coordinates (0-255 for every number) |
