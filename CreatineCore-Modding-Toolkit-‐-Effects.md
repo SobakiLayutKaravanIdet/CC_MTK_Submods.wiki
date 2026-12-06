@@ -4,12 +4,19 @@
 |---|---|---|---|
 | `IF;ELSE_IF;ELSE` | `IF = { limit = { condition_1 } effect_1 } ELSE_IF = { limit = { condition_2 } effect_2 } ELSE = { effect_3 }` | IF statements allow to execute commands only if certain conditions are met | It serves as an equivalent of `any_owned = { limit = { owner = ... } owner = { ... }`. Each subsequent block does not require all three to be present. For example: `IF = { limit = { tag = PRU } any_pop = { militancy = 1 } } ELSE_IF = { limit = { tag = FRA } any_pop = { militancy = 2 } } ELSE = { militancy = 3 }` means if country is Prussia any POP will receive 1 militancy, if it's not Prussia but France all POPs will receive 2 militancy and if it's not Prussia and not France any country that see this effect will gain 3 militancy to its POPs. You can use blocks in different ways like `IF = {} ELSE = {}` or `IF = {} ELSE_IF = {}` without `ELSE` |
 
+## CONDITIONS
+| Name | Syntax | Effect | Scope | Comment |
+|---|---|---|---|---|
+| `has_province_flag` | `has_province_flag = flag_name` | Checks for the presence of the specified province flag. | Province | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
+
 ## EVENT\DECISION EFFECTS 
 
 | Name | Syntax | Effect | Scope | Comment |
 |---|---|---|---|---|
 | `assimilate` | `assimilate = { culture = culture_name religion = religion_name amount = % }` | Converts the specified percentage of POPs to the specified culture and (or) religion | POP | The vanilla `assimilate` effect works the same without the block. Can be used with just culture or just religion, as well as both together within the same block. Decimals are used to indicate the percentage. |
+| `clr_province_flag` | `clr_province_flag = flag_name` | Removes a previously set flag from a province. | Provine | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
 | `move_pop` | `move_pop = { where = province_id amount = % }` | Moves part (or all) of the specified POP (or POPs) to the specified province. | POP | Decimals are used to indicate the percentage. Also fixes the behavior of the original move_pop (POPs are no longer absorbed by an existing POP in the province when religion and type match). |
+| `set_province_flag` | `set_province_flag = flag_name` | Sets a specific flag for a province. | Provine | Restores the functionality of the province flags originally intended in vanilla. The syntax works the same as `country_flag` and `global_flag`, only at the province level. |
 
 ## EVENT\DECISION MODIFIERS
 
